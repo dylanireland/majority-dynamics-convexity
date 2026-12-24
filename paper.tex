@@ -1,0 +1,546 @@
+% Convexity in the initial density fails for majority dynamics. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Convexity in the initial density fails for majority dynamics}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Convexity fails for majority dynamics]{Convexity in the initial density fails for majority dynamics}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60K35, 82C20, 91D30}
+\keywords{majority dynamics, median process, opinion dynamics, zero-temperature Glauber dynamics, counterexample}
+
+\begin{document}
+
+\begin{abstract}
+In majority dynamics every vertex of a graph has the opinion $0$ or $1$, and when its Poisson clock rings, it takes the
+majority opinion of its neighbors. In the median process the opinions are numbers in $[0,1]$, at first independent and
+uniform, and a ringing vertex takes the median of the opinions of its neighbors. Amir, Baldasso and Beilin conjectured
+that on every graph and at every time the opinion of a vertex in the median process has a density that is non-decreasing on
+$[0,1/2]$. Equivalently, the probability of the opinion $1$ in majority dynamics is a convex function of the initial
+density $p\in[0,1/2]$. They proved this for complete graphs and for the integers. We show that it is false in general. We
+give an explicit finite connected graph on which it fails at all times $t\ge60$, and for every $t>0$ a finite graph on
+which it fails at time $t$. The first graph can be joined to any connected graph of bounded degree, so there are infinite
+counterexamples as well. All degrees in the finite graphs are odd, so the rule for ties plays no role. The reason is a
+threshold: a vertex follows two leaders only if a crowd of other vertices has enough ones, and this changes abruptly at
+$p=1/3$. For vertex-transitive graphs the conjecture stays open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Two processes}
+
+Let $G$ be a locally finite graph. The \emph{pool} of a vertex $v$ is the set of its neighbors if the degree of $v$ is odd,
+and the set of its neighbors together with $v$ itself if the degree is even. So every pool has an odd number of elements.
+Every vertex has a clock. The clocks ring at the times of independent Poisson processes of rate $1$.
+
+In \emph{majority dynamics} with density $p\in[0,1]$ the vertices have opinions in $\{0,1\}$. At time $0$ the opinions are
+independent, and each of them is $1$ with probability $p$. When the clock of $v$ rings, $v$ takes the opinion that has the
+majority in its pool. In the \emph{median process} the opinions are numbers in $[0,1]$. At time $0$ they are independent and
+uniformly distributed on $[0,1]$, and when the clock of $v$ rings, $v$ takes the median of the opinions in its pool. We
+write $\xi^p_t(v)$ and $\eta_t(v)$ for the opinion of $v$ at time $t$ in the first and in the second process. Damron and Sen
+\cite{DS} introduced the median process on the $3$-regular tree. Amir, Baldasso and Beilin \cite{ABB} studied it on general
+graphs and showed that it is well defined if the degrees are bounded \cite[Proposition 2.1]{ABB}.
+
+For example, let $G$ be a star with center $h$ and three leaves. Let $h$ start with the opinion $0.6$ and the leaves with
+$0.1$, $0.4$ and $0.9$. If $h$ rings first, it takes the median $0.4$ of the leaves. A ringing leaf copies $h$, and $h$ keeps
+the opinion $0.4$ from now on, so in the end all opinions are $0.4$. If the leaf with the opinion $0.1$ rings first, it takes the
+opinion $0.6$. Then the median of the leaves is $0.6$ too, $h$ keeps its opinion, and in the end all opinions are $0.6$.
+
+\begin{proposition}[{\cite[Proposition 2.2]{ABB}}]\label{prop:relation}
+Let $p\in[0,1]$. Write $1$ for every opinion of the median process that is at most $p$, and $0$ for every other opinion. The
+result is majority dynamics with density $p$.
+\end{proposition}
+
+The reason is that the median of an odd number of numbers is at most $p$ if and only if more than half of the numbers are at
+most $p$. For $p=1/2$ the example above becomes a star in which $h$ starts with $0$ and the leaves start with $1$, $1$ and
+$0$. In the first case $h$ changes to $1$, and in the end all opinions are $1$. In the second case one of the leaves changes to
+$0$, and in the end all opinions are $0$.
+
+We fix a vertex $x$ and put
+\begin{equation}\label{eq:F}
+  F_t(p)=\PP[\xi^p_t(x)=1]=\PP[\eta_t(x)\le p].
+\end{equation}
+So $F_t$ is the distribution function of $\eta_t(x)$. The opinion $\eta_t(x)$ is one of the initial opinions, and therefore it
+has a density \cite[Section 3]{ABB}. If we exchange the opinions $0$ and $1$ at time $0$ and keep the clocks, then the opinions
+are exchanged at all times, because the pools have odd size. Hence
+\begin{equation}\label{eq:symmetry}
+  F_t(1-p)=1-F_t(p),\qquad\text{in particular}\qquad F_t(1/2)=1/2,
+\end{equation}
+and the density of $\eta_t(x)$ is symmetric around $1/2$.
+
+\subsection{The conjecture}
+
+\begin{conjecture}[Amir, Baldasso and Beilin {\cite[Conjectures 3.7 and 3.8]{ABB}}, {\cite[Conjecture 2]{Amir}}]\label{conj:ABB}
+Let $x$ be a vertex of a graph $G$ and let $t\ge0$. Then the density of $\eta_t(x)$ is non-decreasing on $[0,1/2]$.
+Equivalently, the function $F_t$ is convex on $[0,1/2]$.
+\end{conjecture}
+
+The idea behind the conjecture is that the dynamics moves the opinions towards the center $1/2$. The graphs in \cite{ABB} are
+locally finite, and finite graphs are included. The report \cite[p.~173]{Amir} states the conjecture for all graphs, all
+vertices and all times. The authors proved it for complete graphs and for the integers \cite[Propositions 3.10 and 3.11]{ABB}.
+One of its consequences holds for all graphs: since $F_t(0)=0$ and $F_t(1/2)=1/2$, convexity would imply $F_t(p)\le p$ for
+$p\le1/2$, and this follows from a general fact about Boolean functions due to Mossel, Neeman and Tamuz \cite{MNT}, see
+\cite[Proposition 3.3]{ABB}. On the other hand, the authors quote an example of Lehner \cite[Example 3.9]{ABB}: the
+probability that an odd monotone function of independent random bits is $1$ need not be convex on $[0,1/2]$. So a proof would
+have to use the dynamics. In \cite[Section 5]{ABB} they expect the same for the version in which a vertex of even degree breaks
+ties with a fair coin. In terms of majority dynamics this is the zero-temperature Glauber dynamics of the Ising model.
+
+Another conjecture of \cite{ABB} says that $F_t(p)$ is non-increasing in $t$ for every $p\le1/2$. Ferudun \cite{Fer} refuted
+it in October 2026 with a graph with six vertices. The note \cite{Fer} says that it does not address
+Conjecture~\ref{conj:ABB}, and we found no other work on it.
+
+\subsection{Results}
+
+We describe a graph $G=G(w,L,H)$, see Figure~\ref{fig:graph}. Here $w$ and $L$ are even positive integers with $w\le L$, and $H$
+is a connected graph of bounded degree with a distinguished vertex $y_0$. For instance, $H$ can be a single vertex. We add to
+$H$ the following vertices: a vertex $x$, the \emph{crowd} $y_1,\dots,y_{2w}$, two \emph{leaders} $z$ and $z'$, the
+\emph{followers} $c_1,\dots,c_w$, and leaves. The vertex $x$ is joined to $y_0,y_1,\dots,y_{2w}$ and to all followers. Every
+follower is also joined to both leaders. Each of the vertices $y_1,\dots,y_{2w}$ has $L$ leaves of its own, and each of the two
+leaders has $L+1$ leaves of its own. So $G$ is connected, its degrees are bounded, and
+\begin{equation}\label{eq:degrees}
+  \deg x=3w+1,\quad\deg c_j=3,\quad\deg y_i=L+1\ \,(1\le i\le2w),\quad\deg z=\deg z'=L+w+1.
+\end{equation}
+All these degrees are odd.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92,
+  big/.style={circle,draw,inner sep=0pt,minimum size=19pt,font=\footnotesize},
+  leaf/.style={circle,fill,inner sep=0pt,minimum size=2.6pt}]
+  \node[big,fill=black!15] (x) at (0,0) {$x$};
+  \node[big] (ya) at (-3,1.7) {$y_1$};
+  \node[big] (yb) at (-3,0.6) {$y_2$};
+  \node at (-3,-0.4) {$\vdots$};
+  \node[big] (yc) at (-3,-1.5) {$y_{2w}$};
+  \node[big] (ca) at (2.6,1.7) {$c_1$};
+  \node[big] (cb) at (2.6,0.6) {$c_2$};
+  \node at (2.6,-0.4) {$\vdots$};
+  \node[big] (cc) at (2.6,-1.5) {$c_w$};
+  \node[big] (za) at (5.4,1.1) {$z$};
+  \node[big] (zb) at (5.4,-0.9) {$z'$};
+  \node[big] (h) at (0,-1.7) {$y_0$};
+  \draw[densely dashed] (0,-2.2) ellipse [x radius=1.3,y radius=0.95];
+  \node at (0.85,-2.3) {$H$};
+  \draw (x) -- (ya);
+  \draw (x) -- (yb);
+  \draw (x) -- (yc);
+  \draw (x) -- (ca);
+  \draw (x) -- (cb);
+  \draw (x) -- (cc);
+  \draw (x) -- (h);
+  \draw (ca) -- (za);
+  \draw (cb) -- (za);
+  \draw (cc) -- (za);
+  \draw (ca) -- (zb);
+  \draw (cb) -- (zb);
+  \draw (cc) -- (zb);
+  \node[leaf] (a1) at (-4.4,2.0) {};
+  \node[leaf] (a2) at (-4.4,1.7) {};
+  \node[leaf] (a3) at (-4.4,1.4) {};
+  \node[leaf] (b1) at (-4.4,0.9) {};
+  \node[leaf] (b2) at (-4.4,0.6) {};
+  \node[leaf] (b3) at (-4.4,0.3) {};
+  \node[leaf] (d1) at (-4.4,-1.2) {};
+  \node[leaf] (d2) at (-4.4,-1.5) {};
+  \node[leaf] (d3) at (-4.4,-1.8) {};
+  \node[leaf] (e1) at (6.8,1.4) {};
+  \node[leaf] (e2) at (6.8,1.1) {};
+  \node[leaf] (e3) at (6.8,0.8) {};
+  \node[leaf] (f1) at (6.8,-0.6) {};
+  \node[leaf] (f2) at (6.8,-0.9) {};
+  \node[leaf] (f3) at (6.8,-1.2) {};
+  \draw (ya) -- (a1);
+  \draw (ya) -- (a2);
+  \draw (ya) -- (a3);
+  \draw (yb) -- (b1);
+  \draw (yb) -- (b2);
+  \draw (yb) -- (b3);
+  \draw (yc) -- (d1);
+  \draw (yc) -- (d2);
+  \draw (yc) -- (d3);
+  \draw (za) -- (e1);
+  \draw (za) -- (e2);
+  \draw (za) -- (e3);
+  \draw (zb) -- (f1);
+  \draw (zb) -- (f2);
+  \draw (zb) -- (f3);
+  \node[font=\footnotesize] at (-4.4,2.5) {$L$ leaves each};
+  \node[font=\footnotesize] at (6.6,2.1) {$L+1$ leaves each};
+\end{tikzpicture}
+\caption{The graph $G(w,L,H)$. On the left the crowd, on the right the followers and the two leaders. The black dots are leaves.
+The graph $H$ is arbitrary, for example the single vertex $y_0$.}\label{fig:graph}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $w=2\cdot10^4$ and $L=2\cdot10^6$. For all $H$ and $y_0$ as above the vertex $x$ of the graph $G(w,L,H)$ satisfies
+\begin{equation}\label{eq:main}
+  F_t(0.32)<0.0002\quad\text{and}\quad F_t(0.34)>0.064\qquad\text{for all }t\ge60 .
+\end{equation}
+Hence $F_t$ is not convex on $[0,1/2]$ for any $t\ge60$.
+\end{theorem}
+
+The last statement follows from \eqref{eq:main} because $0.34=\frac89\cdot0.32+\frac19\cdot0.5$. If $F_t$ were convex on
+$[0,1/2]$, then \eqref{eq:symmetry} would give
+$F_t(0.34)\le\frac89F_t(0.32)+\frac19F_t(0.5)<0.0002+0.0556=0.0558$. In terms of the median process, \eqref{eq:main} says that
+$\eta_t(x)$ lies in $(0.32,0.34]$ with probability more than $0.0638$ and in $(0.34,0.5]$ with probability less than $0.436$. So
+the mean value of its density is larger than $3.1$ on the first interval and smaller than $2.8$ on the second one, which is
+closer to the center.
+
+If $H$ is a single vertex, then $G(w,L,H)$ is a finite graph, with about $8\cdot10^{10}$ vertices, and all its degrees are odd.
+Then there are no ties, and majority dynamics is the same process as zero-temperature Glauber dynamics. If $H$ is infinite, then
+$G(w,L,H)$ is an infinite connected graph of bounded degree. So we have the following result.
+
+\begin{corollary}\label{cor:false}
+Conjecture~\ref{conj:ABB} is false for finite connected graphs and for infinite connected graphs of bounded degree. It is also
+false for the version in which ties are broken with a fair coin.
+\end{corollary}
+
+Theorem~\ref{thm:main} is about large times. The next theorem shows that the conjecture does not become true if we restrict it to
+small times.
+
+\begin{theorem}\label{thm:time}
+For every $t>0$ there are a finite connected graph with only odd degrees and a vertex $x$ of this graph such that $F_t$ is
+not convex on $[0,1/2]$.
+\end{theorem}
+
+\subsection{The idea}\label{sec:idea}
+
+Consider a star with center $h$ and a large number of leaves, and let $p<1/2$. The clock of $h$ rings for the first time at a
+time $\tau$ that is exponentially distributed. Until then a leaf copies the initial opinion of $h$ if it rings. The share
+of the leaves that have rung is about $U=1-e^{-\tau}$, and $U$ is uniformly distributed on $[0,1]$. If $h$ starts with $1$, then
+the share of ones among the leaves at the time $\tau$ is about $U+(1-U)p$. So $h$ keeps the opinion $1$ if this number is
+larger than $1/2$, which has the probability $1/(2(1-p))$. After that the star is frozen: the ones are in the majority, and
+their number can only grow. If $h$ starts with $0$, it almost certainly keeps this opinion, because the ones are never in the
+majority. So in the end $h$ has the opinion $1$ with a probability close to
+\begin{equation}\label{eq:q}
+  q(p)=\frac p{2(1-p)}.
+\end{equation}
+This function is convex. What matters is that $q(p)<1/4$ for $p<1/3$ and $q(p)>1/4$ for $p>1/3$.
+
+In the graph $G(w,L,H)$ the crowd and the leaders are centers of large stars, and their other neighbors have almost no influence on
+them. If both leaders end with the opinion $1$, then all followers take this opinion, whatever $x$ does. The vertex $x$ has
+$3w+1$ neighbors. It gets $w$ ones from the followers and needs about $w/2$ more from the $2w$ vertices of the crowd, which is a
+quarter of the crowd. By the law of large numbers the crowd has that many ones if $p>1/3$, and it does not if $p<1/3$. So for
+large $w$ and much larger $L$ and $t$ the function $F_t$ is close to $0$ for $p<1/3$, and at least about $q(p)^2>1/16$ for
+$1/3<p<1/2$. A convex function cannot make such a jump. In the median process this means that the opinion of $x$ ends close to
+$1/3$ with a probability of at least about $1/16$. In Lehner's example one voter has the weight $5$ and six voters have the weight
+$1$. Our graph brings about a similar vote: the followers give the weight $w$ to the leaders.
+
+For Theorem~\ref{thm:time} we use a crowd that is much larger than the number of followers, and densities $p$ close to $1/2$.
+Then the jump is replaced by a steep piece of $F_t$ that is strictly concave.
+
+Section~\ref{sec:stars} is about stars. We prove Theorem~\ref{thm:main} in Section~\ref{sec:explicit} and
+Theorem~\ref{thm:time} in Section~\ref{sec:time}. Section~\ref{sec:programs} describes two programs that check formulas and
+numbers of the paper, and Section~\ref{sec:open} contains open questions.
+
+\section{Stars}\label{sec:stars}
+
+\subsection{A star with a threshold}
+
+Let $m$ and $T$ be integers with $1\le T\le m$, and let $0<p<1$. We consider a star with center $h$ and $m$ leaves and the
+following dynamics. The clocks and the initial opinions are as in majority dynamics with density $p$. When a leaf rings, it copies
+the opinion of $h$. When $h$ rings, it takes the opinion $1$ if at least $T$ leaves have the opinion $1$, and the opinion $0$
+otherwise. We call this the star with threshold $T$.
+
+\begin{lemma}\label{lem:star}
+Let $u(m,T,p)$ be the probability that $h$ has the opinion $1$ after its first ring, and let $k$ be a random variable that has the
+binomial distribution with parameters $m$ and $p$.
+\begin{enumerate}
+\item[(a)] After its first ring $h$ never changes its opinion.
+\item[(b)] We have
+\[
+  u(m,T,p)=p\,\EE\Bigl[\min\Bigl(1,\frac{m+1-T}{m+1-k}\Bigr)\Bigr]
+  +(1-p)\,\EE\Bigl[\max\Bigl(0,\frac{k+1-T}{k+1}\Bigr)\Bigr].
+\]
+\item[(c)] If $p<1/2$, then
+\[
+  \Bigl|u(m,T,p)-\frac p{1-p}\cdot\frac{m+1-T}{m+1}\Bigr|\le(m+1)\,\PP[k\ge T].
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose that $h$ takes the opinion $1$ at its first ring. Then at least $T$ leaves have the opinion $1$. As long as $h$
+has the opinion $1$, no leaf changes from $1$ to $0$. So at its next ring $h$ again finds at least $T$ ones, and so on. If $h$ takes
+the opinion $0$, then fewer than $T$ leaves have the opinion $1$, and their number cannot grow as long as $h$ has the opinion $0$.
+
+(b) Let $k$ be the number of leaves that start with the opinion $1$. First let $h$ start with $1$. Until the first ring of $h$, a
+ringing leaf takes the opinion $1$. If $k\ge T$, then $h$ keeps the opinion $1$. If $k<T$, then $h$ keeps it if and only if at
+least $T-k$ of the $m-k$ leaves that start with $0$ ring before $h$. The first rings of these leaves and of $h$ come in a random
+order in which $h$ has a uniformly distributed position among the $m-k+1$ positions. The position has to be at least $T-k+1$, and
+this has the probability $(m+1-T)/(m+1-k)$. Now let $h$ start with $0$. Until the first ring of $h$, a ringing leaf takes the
+opinion $0$. So $h$ changes to $1$ if and only if $k\ge T$ and at most $k-T$ of the $k$ leaves that start with $1$ ring before $h$.
+In the same way we see that for $k\ge T$ this has the probability $(k+1-T)/(k+1)$.
+
+(c) Since $\binom mk/(m+1-k)=\binom{m+1}k/(m+1)$, we have
+\[
+  \EE\Bigl[\frac1{m+1-k}\Bigr]=\frac1{(m+1)(1-p)}\sum_{k=0}^m\binom{m+1}kp^k(1-p)^{m+1-k}=\frac{1-p^{m+1}}{(m+1)(1-p)} .
+\]
+Let $A=(m+1-T)/(m+1-k)$ and $r=\frac p{1-p}\cdot\frac{m+1-T}{m+1}$, so that $p\,\EE[A]=r(1-p^{m+1})$. Because of
+$\min(1,A)\le A$, and because the second term in (b) is at most $\PP[k\ge T]$, we get $u(m,T,p)\le r+\PP[k\ge T]$. On the other
+hand, $A\le m$ always, and $A>1$ only if $k>T$. Therefore $\EE[\min(1,A)]\ge\EE[A]-m\,\PP[k\ge T]$, and
+$u(m,T,p)\ge r-rp^{m+1}-m\,\PP[k\ge T]$. Here $r<1$ since $p<1/2$, and $p^{m+1}\le p^m=\PP[k=m]\le\PP[k\ge T]$.
+\end{proof}
+
+If $p<1/2$ is fixed, $m$ tends to infinity and $T/m$ tends to $1/2$, then $\PP[k\ge T]$ tends to $0$ exponentially fast, and
+$u(m,T,p)$ tends to the number $q(p)$ from \eqref{eq:q}.
+
+\subsection{Stars in a graph}
+
+\begin{lemma}\label{lem:compare}
+Let $h$ be a vertex of odd degree $m+b$ in a graph of bounded degree, and let $m$ of its neighbors be leaves of the graph. Let
+$T=(m+b+1)/2$ and suppose that $b<T\le m$. Together with majority dynamics on the graph we consider the star formed by $h$ and the
+$m$ leaves, with the same clocks and the same initial opinions, once with the threshold $T$ and once with the threshold $T-b$. At all
+times the opinion of every vertex of the star in the graph is at least its opinion in the star with threshold $T$ and at most
+its opinion in the star with threshold $T-b$.
+\end{lemma}
+
+\begin{proof}
+We go through the rings of $h$ and of the $m$ leaves in the order of time. At time $0$ the claim holds. If a leaf rings, it copies
+$h$ in all three processes, and the claim remains true. When $h$ rings in the graph, it takes the opinion $1$ if and only if at
+least $T$ of its $m+b$ neighbors have the opinion $1$. This is the case if at least $T$ of the leaves have the opinion $1$, and
+if it is the case, then at least $T-b$ of the leaves have the opinion $1$. By the claim for the leaves just before the ring, $h$
+takes the opinion $1$ in the graph if it does so in the star with threshold $T$, and it takes the opinion $1$ in the star with
+threshold $T-b$ if it does so in the graph.
+\end{proof}
+
+We call the two stars of Lemma~\ref{lem:compare} the \emph{lower star} and the \emph{upper star} of $h$. The point is that they do
+not depend on the other $b$ neighbors of $h$.
+
+\section{The explicit graph}\label{sec:explicit}
+
+\begin{lemma}\label{lem:bounds}
+Let $x$ be the vertex $x$ of $G(w,L,H)$, let $0<p<1/2$ and $t>0$, and put $\eps=(3w+3)e^{-t/3}$ and
+\[
+  a=u(L,\tfrac L2,p),\qquad b=u(L,\tfrac L2+1,p),\qquad c=u(L+1,\tfrac{L+w}2+1,p).
+\]
+Let $Y_a$ and $Y_b$ be random variables with the binomial distributions with parameters $2w$ and $a$, and $2w$ and $b$. Then
+\begin{equation}\label{eq:bounds}
+  F_t(p)\le\PP[Y_a\ge\tfrac w2]+\eps\qquad\text{and}\qquad F_t(p)\ge c^2\,\PP[Y_b\ge\tfrac w2+1]-\eps .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:degrees} we can apply Lemma~\ref{lem:compare} to every $y_i$ with $1\le i\le2w$, with $m=L$ and $b=1$, and to the
+leaders, with $m=L+1$ and $b=w$. The lower and the upper star of $y_i$ have the thresholds $L/2+1$ and $L/2$. The lower star of a
+leader has the threshold $(L+w)/2+1$. The stars of different vertices have no vertex in common, so they are independent.
+The vertex $x$ takes the opinion $1$ at a ring if and only if at least $\frac{3w}2+1$ of its $3w+1$ neighbors have it.
+
+For the first inequality let $Y$ be the number of $i\in\{1,\dots,2w\}$ such that $y_i$ has the opinion $1$ after its first ring in its
+upper star. This number has the distribution of $Y_a$. Suppose that $Y<w/2$, that each of $y_1,\dots,y_{2w}$ rings in the time
+interval $(0,t/3]$, and that $x$ rings in $(t/3,t]$. By Lemma~\ref{lem:star}(a) and Lemma~\ref{lem:compare}, at most $Y$ of the vertices
+$y_1,\dots,y_{2w}$ have the opinion $1$ at any time after $t/3$. So after the time $t/3$ at most $Y+1+w\le\frac{3w}2$ neighbors of $x$
+have the opinion $1$, and $x$ takes the opinion $0$ at every ring. Hence $x$ has the opinion $0$ at time $t$. The probability that
+one of the clocks does not ring in its interval is at most $2we^{-t/3}+e^{-2t/3}\le\eps$.
+
+For the second inequality let $Y'$ be the number of $i\in\{1,\dots,2w\}$ such that $y_i$ has the opinion $1$ after its first ring in
+its lower star. This number has the distribution of $Y_b$. Suppose that $Y'\ge\frac w2+1$, and that both leaders have the opinion $1$
+after their first rings in their lower stars. These events are independent and have together the probability
+$c^2\,\PP[Y_b\ge\frac w2+1]$. Suppose also that $y_1,\dots,y_{2w},z,z'$ ring in $(0,t/3]$, that $c_1,\dots,c_w$ ring in $(t/3,2t/3]$, and
+that $x$ rings in $(2t/3,t]$. By Lemma~\ref{lem:star}(a) and Lemma~\ref{lem:compare}, both leaders and at least $Y'$ of the vertices
+$y_1,\dots,y_{2w}$ have the opinion $1$ at all times after $t/3$. So after the time $t/3$ a follower has two neighbors with the opinion
+$1$ among its three neighbors, and it takes the opinion $1$ whenever it rings. After the time $2t/3$ all followers have the opinion $1$.
+Then at least $w+Y'\ge\frac{3w}2+1$ neighbors of $x$ have the opinion $1$, and $x$ takes it at every ring. Hence $x$ has the opinion
+$1$ at time $t$. The probability that one of the clocks does not ring in its interval is at most
+$(2w+2)e^{-t/3}+we^{-t/3}+e^{-t/3}=\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $w=2\cdot10^4$ and $L=2\cdot10^6$. We use the inequality of Hoeffding \cite{Hoeffding}: if $Y$ has a binomial distribution with $n$
+trials and mean $\mu$, then $\PP[Y\ge\mu+s]$ and $\PP[Y\le\mu-s]$ are at most $\exp(-2s^2/n)$ for every $s\ge0$.
+
+Let $p$ be $0.32$ or $0.34$. In Lemma~\ref{lem:star}(c) we need $\PP[k\ge T]$ for $m\in\{L,L+1\}$ and $T\ge L/2$. Here
+$T-pm\ge0.159\,L$, and Hoeffding's inequality shows that the right side in Lemma~\ref{lem:star}(c) is less than $10^{-1000}$. So up to
+an error of less than $10^{-1000}$ the numbers $a$, $b$ and $c$ of Lemma~\ref{lem:bounds} are equal to
+\begin{equation}\label{eq:abc}
+  \frac p{1-p}\cdot\frac{L/2+1}{L+1},\qquad\frac p{1-p}\cdot\frac{L/2}{L+1},\qquad
+  \frac p{1-p}\cdot\frac{(L-w)/2+1}{L+2}.
+\end{equation}
+
+For $p=0.32$ we get $a<0.2353$, so $Y_a$ has a mean less than $9412$, and
+\[
+  \PP[Y_a\ge\tfrac w2]\le\exp\Bigl(-\frac{2\cdot588^2}{40000}\Bigr)<10^{-7}.
+\]
+For $p=0.34$ we get $b>0.2575$ and $c>0.255$, so $Y_b$ has a mean larger than $10300$, and
+\[
+  \PP[Y_b\le\tfrac w2]\le\exp\Bigl(-\frac{2\cdot300^2}{40000}\Bigr)=e^{-4.5}<0.0112 .
+\]
+For $t\ge60$ we have $\eps\le60003\,e^{-20}<0.00013$. So Lemma~\ref{lem:bounds} gives $F_t(0.32)<10^{-7}+0.00013<0.0002$ and
+$F_t(0.34)>0.255^2\cdot0.9888-0.00013>0.064$. We have seen after Theorem~\ref{thm:main} that then $F_t$ is not convex.
+\end{proof}
+
+The numbers are chosen for a short proof, and smaller ones are possible. The place of the jump can be moved. If the crowd has $n$
+vertices and there are $w<n$ followers, then $x$ needs a share of about $\theta=\frac12(1-\frac wn)$ of the crowd, and there is a jump of
+height at least about $\theta^2$ at the density $p=2\theta/(1+2\theta)$ with $q(p)=\theta$. This can be any number in $(0,1/2)$.
+
+\section{Every positive time}\label{sec:time}
+
+For the proof of Theorem~\ref{thm:time} we change the proportions of the graph and take more leaders. Let $n$, $w$, $\ell$ and $L$ be
+positive integers such that $n$ and $L$ are even and $w$ is odd. The vertex $x$ is joined to the crowd $y_1,\dots,y_n$ and to the
+followers $c_1,\dots,c_w$. Every follower is also joined to each of the $2\ell$ leaders $z_1,\dots,z_{2\ell}$, and every $y_i$ and every
+$z_i$ has $L$ leaves of its own. This is a finite connected graph with the degrees $n+w$, $2\ell+1$, $L+1$, $L+w$ and $1$, which are all
+odd. We fix $t>0$ and put $E=e^{-t}$ and $\alpha=w/n$.
+
+\begin{proposition}\label{prop:limit}
+Let $0\le d<\frac14$. If we choose first $\ell$ large, then $\alpha=w/n$ small, then $n$ large and then $L$ large, the number
+$F_t(\frac12-\alpha d)$ is as close as we like to
+\begin{equation}\label{eq:Phi}
+  \Phi(d)=\frac E2+\frac12\max\Bigl(0,\,1-\frac E{1-4d}\Bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $d=0$ both numbers are $\frac12$ by \eqref{eq:symmetry}. Let $d>0$, $\delta=\alpha d$ and $p=\frac12-\delta$. In every step of the
+proof we neglect events whose probability is as small as we like if the parameters are chosen in the order above.
+
+\emph{Crowd and leaders.} Let $h$ be one of the vertices $y_i$ or $z_i$. We keep everything fixed except $L$ and let $L$ tend to infinity.
+Let $s$ be the time of the first ring of $h$. In the lower and in the upper star of $h$ the leaves copy the initial opinion of $h$
+until then. So at the time $s$ each leaf has the opinion $1$ with probability $1-(1-p)e^{-s}$ if $h$ starts with $1$, and with
+probability $pe^{-s}<\frac12$ if $h$ starts with $0$, independently of the other leaves. The thresholds of the two stars are
+$\frac L2+O(1)$. By the law of large numbers and Lemma~\ref{lem:star}(a) the following holds with a probability that tends to $1$. If
+$h$ starts with $0$, it never changes its opinion. If $h$ starts with $1$, it changes its opinion if and only if $s<\tau$, where
+$(1-p)e^{-\tau}=\frac12$, that is, $\tau=\log(1+2\delta)\le2\delta$. This is true in both stars, and then by
+Lemma~\ref{lem:compare} also in the graph. We neglect the event that it fails for one of the $n+2\ell$ vertices $h$. So at every time
+$s\ge\tau$ a vertex of the crowd has the opinion $1$ if and only if it starts with $1$ and does not ring before $\tau$. These events are
+independent for the $n$ vertices, and each has the probability
+\[
+  pe^{-\tau}=\frac p{2(1-p)}=\frac12-\frac{2\delta}{1+2\delta}=\frac12-2\delta+\rho,\qquad0\le\rho\le4\delta^2 .
+\]
+
+\emph{Followers.} We neglect the event that a leader rings before the time $\tau$ or that exactly $\ell$ leaders start with the opinion
+$1$. Its probability is at most $2\ell\tau+\binom{2\ell}\ell4^{-\ell}$, because $p(1-p)\le\frac14$, and this is small if $\ell$ is large
+and then $\alpha$ is small. In all other cases the leaders never change their opinions, and at least $\ell+1$ of them have the
+same opinion $M$. So a follower takes the opinion $M$ at every ring, whatever the opinion of $x$ is. At the time $s$ a follower has the
+opinion $1$ with probability $pe^{-s}+(1-e^{-s})M$ if $M$ is given, and the followers are independent. The probability of $M=1$ is close
+to $\frac12$, since $p$ is close to $\frac12$.
+
+\emph{The vertex $x$.} Let $x$ ring at a time $s\in[\tau,t]$, and let $R$ be the number of neighbors of $x$ that have the opinion $1$ at
+this time. If $M$ is given, then $R$ is a sum of $n+w$ independent random variables with values in $\{0,1\}$. Since $n=w/\alpha$ and
+$\delta=\alpha d$, the mean of $R$ is
+\begin{align*}
+  &n\Bigl(\frac12-2\delta+\rho\Bigr)+w\Bigl(\bigl(\tfrac12-\delta\bigr)e^{-s}+(1-e^{-s})M\Bigr)\\
+  &\qquad=\frac{n+w}2+w\Bigl((1-e^{-s})\bigl(M-\tfrac12\bigr)-2d+\rho'\Bigr),\qquad|\rho'|\le4\alpha d^2+\alpha d .
+\end{align*}
+The variance of $R$ is at most $n+w$. So for a fixed $\alpha$ and large $n$ the difference between $R$ and its mean is small compared to
+$w=\alpha n$, except for an event that we neglect. The vertex $x$ takes the opinion $1$ if and only if $R>\frac{n+w}2$. If $M=0$, it
+takes the opinion $0$. If $M=1$, it takes the opinion $1$ if $1-e^{-s}>4d$, and the opinion $0$ if $1-e^{-s}<4d$. This is true for
+all $s$ outside a short interval around the solution of $1-e^{-s}=4d$, and we neglect the event that the last ring of $x$ before $t$ comes
+in this interval or before $\tau$.
+
+\emph{Conclusion.} With probability $E$ the vertex $x$ does not ring until the time $t$. Then it has its initial opinion, which is $1$ with
+probability $p$. Otherwise the last ring of $x$ before $t$ comes at a time $s$ with the density $e^{-(t-s)}$ on $(0,t)$, and it is
+independent of $M$. So $F_t(p)$ is as close as we like to
+\[
+  \frac E2+\frac12\int_0^te^{-(t-s)}\,\mathbf 1[1-e^{-s}>4d]\,ds .
+\]
+If $1-4d\le E$, then the integral is $0$. Otherwise it runs from $s_0$ to $t$, where $e^{-s_0}=1-4d$, and its value is
+$1-e^{-(t-s_0)}=1-E/(1-4d)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:time}]
+Let $d_2=(1-E)/4$ and $d_1=d_2/2$. Then $1-4d_2=E$ and $1-4d_1=\frac{1+E}2$, so $\Phi(0)=\frac12$, $\Phi(d_2)=\frac E2$ and
+\[
+  \Phi(d_1)-\frac{\Phi(0)+\Phi(d_2)}2=\frac E2+\frac12\cdot\frac{1-E}{1+E}-\frac{1+E}4=\frac{(1-E)^2}{4(1+E)}>0 .
+\]
+By Proposition~\ref{prop:limit} there is a graph for which $F_t(\frac12-\alpha d)$ differs from $\Phi(d)$ by less than half of this
+number, for $d=d_1$ and for $d=d_2$. Since $F_t(\frac12)=\frac12=\Phi(0)$, the value of $F_t$ at $\frac12-\alpha d_1$ is then larger than
+the mean of its values at $\frac12$ and at $\frac12-\alpha d_2$. The first of these three points is the midpoint of the other two. So
+$F_t$ is not convex on $[0,1/2]$.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files, together with a data file. They are written in Python, need no other packages, and
+run for less than a minute each. No proof depends on them.
+
+The program \file{verify.py} uses only whole numbers and fractions. It checks Proposition~\ref{prop:relation} on random graphs. For
+stars with at most $6$ leaves it computes the probability $u(m,T,p)$ from the definition of majority dynamics, by going through all
+configurations, and compares it with Lemma~\ref{lem:star}(b). It tests Lemma~\ref{lem:star}(c) for at most $40$ leaves and
+Lemma~\ref{lem:compare} in random runs. For the graph $G(2,2,H)$ with a single vertex as $H$, which has $24$ vertices, it computes the
+limit of $F_t(p)$ for $t\to\infty$ exactly, as a polynomial in $p$, and checks the bounds of Lemma~\ref{lem:bounds} for it. It repeats the
+computations in the proofs of Theorem~\ref{thm:main} and Theorem~\ref{thm:time}. Finally, it goes through all $995$ connected graphs with
+$2$ to $7$ vertices and shows that for all their vertices the limit of $F_t$ for $t\to\infty$ is convex on $[0,1/2]$.
+
+The program \file{second\_check.py} shares no code with the first one. It uses floating-point numbers and simulations. It solves the star
+of Lemma~\ref{lem:star} in another way, compares the exact limit for $G(2,2,H)$ with a simulation of the median process, follows the
+proof of Lemma~\ref{lem:bounds} in simulated runs on small graphs, adds up the binomial distributions in the proof of
+Theorem~\ref{thm:main} instead of estimating them, and tests the statements about single stars and about $\Phi$ in the proof of
+Proposition~\ref{prop:limit}.
+
+\section{Open questions}\label{sec:open}
+
+\emph{Vertex-transitive graphs.} The two cases in which the conjecture is proved, complete graphs and the integers, are
+vertex-transitive. Our graphs are very far from that: they have a special vertex $x$ and degrees between $1$ and more than two million.
+Is Conjecture~\ref{conj:ABB} true for vertex-transitive graphs, for example for the lattices $\mathbb Z^d$ with $d\ge2$ and for regular trees?
+
+\emph{Small degrees.} We need large degrees twice, for the stars and for the law of large numbers in the crowd. Is the conjecture true
+for graphs in which all degrees are at most $3$, or for regular graphs?
+
+\emph{Small graphs.} What is the smallest number of vertices of a counterexample? By the computation in Section~\ref{sec:programs} no
+connected graph with at most $7$ vertices is a counterexample in the limit $t\to\infty$.
+On the other hand, a simulation suggests that much smaller graphs than that of Theorem~\ref{thm:main} are counterexamples. We took
+$800$ vertices $y_i$ with $30$ leaves each, $161$ followers, and two leaders with $1932$ leaves each. This graph has $28828$ vertices. At
+the time $t=6$ we found $F_t(0.44)\approx0.093$ and $F_t(0.47)\approx0.336$ in $60000$ runs each, with standard errors of at most
+$0.002$, while convexity would give $F_t(0.47)\le\frac12(F_t(0.44)+\frac12)\approx0.296$. The command
+\texttt{python3 second\_check.py simulate} repeats this with fewer runs.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Amir}
+G. Amir, Majority dynamics, median dynamics and percolation (joint work with R. Baldasso and N. Beilin), in: \emph{Spatial Networks and
+Percolation}, \emph{Oberwolfach Rep.} \textbf{18} (2021), 171-174.
+\href{https://doi.org/10.4171/OWR/2021/4}{doi:10.4171/OWR/2021/4}.
+
+\bibitem{ABB}
+G. Amir, R. Baldasso, and N. Beilin, Majority dynamics and the median process: connections, convergence and some new conjectures,
+\emph{Stochastic Process. Appl.} \textbf{155} (2023), 437-458. The numbers of statements are those of version 2,
+\href{https://arxiv.org/abs/1911.08613v2}{arXiv:1911.08613v2}.
+
+\bibitem{DS}
+M. Damron and A. Sen, Zero-temperature Glauber dynamics on the $3$-regular tree and the median process, \emph{Probab. Theory Related
+Fields} \textbf{178} (2020), 25-68. \href{https://arxiv.org/abs/1904.11625}{arXiv:1904.11625}.
+
+\bibitem{Fer}
+A. Ferudun, Finite counterexamples to the monotonicity conjecture of Amir, Baldasso and Beilin for median and majority dynamics,
+preprint, 20 October 2026. \href{https://doi.org/10.5281/zenodo.23496532}{doi:10.5281/zenodo.23496532}.
+
+\bibitem{Hoeffding}
+W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13-30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{MNT}
+E. Mossel, J. Neeman, and O. Tamuz, Majority dynamics and aggregation of information in social networks, \emph{Auton. Agents
+Multi-Agent Syst.} \textbf{28} (2014), 408-429. \href{https://arxiv.org/abs/1207.0893}{arXiv:1207.0893}.
+
+\end{thebibliography}
+
+\end{document}

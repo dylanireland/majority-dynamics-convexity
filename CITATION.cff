@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Convexity in the initial density fails for majority dynamics"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Amir, Baldasso and Beilin conjectured that on every graph the probability that a vertex has opinion 1 in
+  majority dynamics is a convex function of the initial density p on [0,1/2], or equivalently, that the opinion
+  of a vertex in the median process has a density that is non-decreasing on [0,1/2]. This repository has a paper
+  that gives finite graphs, and infinite connected graphs of bounded degree, for which this is false, and two
+  programs that check formulas and numbers of the paper. Not peer reviewed. The programs and the data are under
+  the MIT License. The paper and the text are under the Creative Commons Attribution 4.0 International License
+  (CC BY 4.0).
+keywords:
+  - majority dynamics
+  - median process
+  - opinion dynamics
+  - zero-temperature Glauber dynamics
+  - counterexample
