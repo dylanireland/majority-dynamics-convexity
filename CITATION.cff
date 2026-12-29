@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.10716"
 license: MIT
 abstract: >-
   Amir, Baldasso and Beilin conjectured that on every graph the probability that a vertex has opinion 1 in

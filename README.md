@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10716](https://hexagonmath.org/2612.10716).
 
 In 2019 G. Amir, R. Baldasso and N. Beilin made a conjecture about how opinions change in a network when
 everybody follows the majority of their neighbors [1]. The paper in this repository, [paper.tex](paper.tex),
