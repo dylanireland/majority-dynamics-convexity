@@ -69,7 +69,7 @@ long run the conjecture is true for all connected networks with at most 7 points
 
 This takes about as long. It shares no code with the first program and uses simulations and other methods.
 With the word `simulate` behind it, the program runs for about three minutes instead and simulates a network
-with 28828 points, which seems to be a counterexample too. Both programs run on GitHub after every change.
+with 28828 points, which seems to be a counterexample too.
 
 The proof does not use the programs.
 
