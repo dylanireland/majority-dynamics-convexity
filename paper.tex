@@ -109,9 +109,12 @@ probability that an odd monotone function of independent random bits is $1$ need
 have to use the dynamics. In \cite[Section 5]{ABB} they expect the same for the version in which a vertex of even degree breaks
 ties with a fair coin. In terms of majority dynamics this is the zero-temperature Glauber dynamics of the Ising model.
 
-Another conjecture of \cite{ABB} says that $F_t(p)$ is non-increasing in $t$ for every $p\le1/2$. Ferudun \cite{Fer} refuted
-it in October 2026 with a graph with six vertices. The note \cite{Fer} says that it does not address
-Conjecture~\ref{conj:ABB}, and we found no other work on it.
+Another conjecture of \cite{ABB} says that $F_t(p)$ is non-increasing in $t$ for every $p\le1/2$. Kosters \cite{Kos} refuted it in
+September 2026 with a graph with six vertices and also with a $3$-regular graph with ten vertices. Ferudun \cite{Fer} refuted it in
+October 2026 with another graph with six vertices. Both say that they do not address Conjecture~\ref{conj:ABB}, and we found no
+earlier work on it. This paper became public on 25 December 2026. On the next day Sonntag \cite{Son} published another counterexample to
+Conjecture~\ref{conj:ABB}, a graph with only $488$ vertices on which convexity fails at all sufficiently large times, with a proof that
+is checked by the proof assistant Lean.
 
 \subsection{Results}
 
@@ -507,6 +510,8 @@ $800$ vertices $y_i$ with $30$ leaves each, $161$ followers, and two leaders wit
 the time $t=6$ we found $F_t(0.44)\approx0.093$ and $F_t(0.47)\approx0.336$ in $60000$ runs each, with standard errors of at most
 $0.002$, while convexity would give $F_t(0.47)\le\frac12(F_t(0.44)+\frac12)\approx0.296$. The command
 \texttt{python3 second\_check.py simulate} repeats this with fewer runs.
+Sonntag's graph \cite{Son} is smaller again. It is a complete graph with $4$ vertices, one of which is joined by an edge to one vertex in
+each of four complete graphs with $121$ vertices. So in the limit $t\to\infty$ the smallest number is at least $8$ and at most $488$.
 
 \subsection*{Acknowledgments}
 The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
@@ -537,9 +542,19 @@ preprint, 20 October 2026. \href{https://doi.org/10.5281/zenodo.23496532}{doi:10
 W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13-30.
 \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
 
+\bibitem{Kos}
+M. Kosters, Counterexample to time monotonicity in majority dynamics and the median process, in: \emph{AI-assisted mathematics},
+repository, files of 9 and 10 September 2026.
+\href{https://github.com/michielkosters/mathematics_ai/tree/main/problems/median-dynamics}{github.com/michielkosters/mathematics\_ai}.
+
 \bibitem{MNT}
 E. Mossel, J. Neeman, and O. Tamuz, Majority dynamics and aggregation of information in social networks, \emph{Auton. Agents
 Multi-Agent Syst.} \textbf{28} (2014), 408-429. \href{https://arxiv.org/abs/1207.0893}{arXiv:1207.0893}.
+
+\bibitem{Son}
+S. Sonntag, Following the majority of the neighbours, in: \emph{The Price of Being Right}, repository, 26 December 2026, folder
+\file{median-marginal-convexity}.
+\href{https://github.com/sebthedoc/the-price-of-being-right/tree/main/proofs/open-problems-solved/median-marginal-convexity}{github.com/sebthedoc/the-price-of-being-right}.
 
 \end{thebibliography}
 

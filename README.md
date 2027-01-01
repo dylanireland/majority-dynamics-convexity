@@ -78,8 +78,15 @@ The proof does not use the programs.
 - Amir, Baldasso and Beilin [1] made the conjecture (numbers 3.7 and 3.8 in their paper) and proved it for
   complete graphs and for the integers. It is also in a report of G. Amir [2]. The median process was introduced
   by M. Damron and A. Sen [3].
-- Another conjecture of the same paper, that F(p) never grows with time for p < 1/2, was refuted by A. Ferudun
-  in October 2026 with a network with six points [4]. That note does not treat the question here.
+- Another conjecture of the same paper, that F(p) never grows with time for p < 1/2, was refuted by M. Kosters in
+  September 2026 with a network with six points [5], and by A. Ferudun in October 2026 with another network with six
+  points [4]. They do not treat the question here.
+
+## Later work
+
+This paper became public on December 25, 2026. On the next day S. Sonntag published another counterexample to the
+convexity conjecture [6]. His network has only 488 points, the conjecture fails for it at all late enough times, and
+the proof is checked by the proof assistant Lean.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
@@ -92,6 +99,12 @@ How the work was made is stated in the Acknowledgments of the paper.
    process](https://arxiv.org/abs/1904.11625), *Probability Theory and Related Fields* 178 (2020), 25-68.
 4. A. Ferudun, [Finite counterexamples to the monotonicity conjecture of Amir, Baldasso and Beilin for median and
    majority dynamics](https://doi.org/10.5281/zenodo.23496532), preprint, 20 October 2026.
+5. M. Kosters, [Counterexample to time monotonicity in majority dynamics and the median
+   process](https://github.com/michielkosters/mathematics_ai/tree/main/problems/median-dynamics), files of
+   9 and 10 September 2026.
+6. S. Sonntag, [Following the majority of the
+   neighbours](https://github.com/sebthedoc/the-price-of-being-right/tree/main/proofs/open-problems-solved/median-marginal-convexity),
+   26 December 2026.
 
 The paper has the full list of references.
 
